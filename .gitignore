@@ -1,0 +1,16 @@
+backend/uploads/
+uploads/
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+**/__pycache__/
+.pytest_cache/
+backend/instance/*.db
+instance/*.db
+frontend/dist/
+node_modules/
+venv/
+.venv/
