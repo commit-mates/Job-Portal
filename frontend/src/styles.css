@@ -385,8 +385,3 @@ body { overflow-x: hidden; }
   letter-spacing: .09em;
 }
 .job-row-apna { border-left: 3px solid #f28a4b; }
-.apna-open { white-space: nowrap; gap: 8px; }
-@media (max-width: 680px) {
-  .job-row-apna .job-action { width: 100%; }
-  .job-row-apna .apna-open { width: 100%; justify-content: center; }
-}
