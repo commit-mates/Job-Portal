@@ -46,7 +46,7 @@ function normalizeApnaJob(job, index) {
     location: job.location || job.location_name || job.city || job.address || 'Location not specified',
     salary_range: job.salary_range || job.salary || job.salary_text || '',
     min_experience_years: job.min_experience_years ?? job.min_experience ?? job.experience_min ?? null,
-    deadline: job.deadline || job.application_deadline || null,
+    deadline: job.deadline || job.application_deadline || job.expiry || null,
     created_at: job.created_at || job.published_at || job.posted_at || null,
     description: job.description || job.job_description || job.summary || 'View the full job details on Apna.',
     skills,
