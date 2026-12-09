@@ -137,14 +137,10 @@ PYTHONPATH=backend pytest backend/tests/test_applications.py backend/tests/test_
 
 The application tests cover authentication, profile onboarding and editing, logout token invalidation, required screening data and resume upload, recruiter visibility, resume downloads, duplicate applications, status updates, and download authorization.
 
-## Free-tier deployment (Render)
+## Free demo deployment (Render)
 
-The repository includes a Render Blueprint in `render.yaml` for the Flask API and Vite static frontend. In Render, create a Blueprint from this repository and provide these values when prompted:
+The repository includes a Render Blueprint in `render.yaml` for the Flask API and Vite static frontend. In Render, create a Blueprint from this repository. The demo uses generated Flask/JWT secrets and SQLite/local resume storage on the API container, so it does not require external database or object-storage credentials.
 
-- `DATABASE_URL`: a PostgreSQL connection string from a persistent external provider (for example, Neon). The backend accepts `postgres://` and `postgresql://` URLs.
-- `FRONTEND_ORIGINS`: the deployed frontend's full `https://...onrender.com` origin.
-- `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_ACCESS_KEY`, and `OBJECT_STORAGE_SECRET_KEY`: credentials for a private S3-compatible bucket (for example, Cloudflare R2). Keep the bucket private; the API authorizes each resume download.
+**Demo warning:** Render's free API filesystem is temporary. Accounts, jobs, applications, and uploaded resumes may be lost on restart, redeploy, or spin-down. The app accepts personal information and resumes; do not invite people to upload real resumes or sensitive data to this demo.
 
-The Blueprint generates separate Flask and JWT secrets. Do not copy local `.env` values into Git. If object-storage variables are not configured, resumes use local disk, which is suitable only for development or a host with persistent storage.
-
-On Render's free plans, the API can sleep after inactivity, the API filesystem is ephemeral, and the external provider may impose its own limits. Free Render services and datastores are not recommended for production-critical data; Render's free Postgres expires after 30 days. Use a paid, backed-up database and persistent object storage for production, and set `APP_ENV=production` with unique secrets. The health endpoint is `GET /api/health`.
+The free API can sleep after inactivity. For durable production use, set `APP_ENV=production`, provide a backed-up PostgreSQL `DATABASE_URL`, private S3-compatible object storage credentials, and the exact `FRONTEND_ORIGINS`. The production configuration refuses to start without these secure settings. Never commit secrets or local `.env` files. The health endpoint is `GET /api/health`.
